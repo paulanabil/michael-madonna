@@ -5,15 +5,16 @@
 <title>Michael &amp; Madonna</title>
 <meta name="claude:search" content="An interactive wedding invitation. Guests brush glitter off a velvet curtain, then scroll through one continuous candlelit journey: a church nave, the Nile at sunset, dunes that turn into red silk, a lace envelope with a letter, a calendar, the evening's schedule, and maps with QR codes. Burgundy and gold. Made for phones. Also: e-invite, save the date, digital wedding card.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Michael &amp; Madonna">
-<meta property="og:description" content="Invite you to celebrate their wedding. 2027 02 25">
+<meta property="og:description" content="Invite you to celebrate their wedding. 25 / 2 / 2027">
 <meta property="og:image" content="https://paulanabil.github.io/michael-madonna/img/share.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://paulanabil.github.io/michael-madonna/"><meta property="og:type" content="website">
 <meta name="theme-color" content="#1c0307">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&display=swap">
 <style>
 :root{color-scheme:dark;--wine:#1c0307;--burg:#4a0713;--gold:#e6c27a;--candle:#ffe2b0;--ivory:#f8edd6;--ink:#3a0c14;
 --script:"Pinyon Script","Snell Roundhand",cursive;--serif:"Cormorant Garamond","Iowan Old Style",Georgia,serif}
@@ -68,7 +69,7 @@ h2{font:400 clamp(58px,16vw,104px)/1 var(--script);color:var(--candle);text-alig
 #letter p:first-child{font:400 clamp(35px,9.6vw,54px)/1.1 var(--script);margin-bottom:16px;color:#7c1023}
 .paper{background:radial-gradient(120% 90% at 30% 0,#fffaf0,#f7ebd2 55%,#e9d5ae);box-shadow:0 1px 0 #fff inset,0 14px 26px rgba(14,0,3,.5);position:relative}
 .paper::after{content:"";position:absolute;inset:9px;border:1px solid #c79a4e;outline:1px solid rgba(199,154,78,.45);outline-offset:-5px;pointer-events:none}
-#env{position:relative;align-self:end;width:var(--w);aspect-ratio:1150/850;perspective:1500px;border:0;padding:0;background:none;cursor:pointer;filter:none}
+#env{position:relative;align-self:end;width:var(--w);aspect-ratio:1150/850;perspective:1500px;border:0;padding:0;background:none;filter:none}
 #env img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #envback{align-self:end;width:var(--w);aspect-ratio:1150/850;background:url(img/back.webp) center/100% 100%;position:relative}
 #envback::before{content:"";position:absolute;inset:14% 5% 6%;box-shadow:0 26px 44px 8px rgba(10,0,2,.72);border-radius:10px;z-index:-1}
@@ -78,12 +79,20 @@ h2{font:400 clamp(58px,16vw,104px)/1 var(--script);color:var(--candle);text-alig
 #flapup img{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 8.1%;transform:rotateX(0);backface-visibility:hidden;visibility:hidden;transition:transform 1.25s cubic-bezier(.45,.05,.3,1) .35s}
 #seal{transition:transform .8s cubic-bezier(.5,0,.8,.4),opacity .5s .25s;transform-origin:50% 56%}
 #seal{animation:glint 3.2s ease-in-out infinite}@keyframes glint{50%{transform:scale(1.035)}}
-#tap{position:absolute;left:0;right:0;bottom:9%;font:600 21px/1.2 var(--serif);color:var(--candle);text-shadow:0 1px 4px #180205;transition:opacity .4s}
 #post.ready #shift{transform:none}
 #post .mv{transition:transform 1.7s cubic-bezier(.3,.6,.2,1) .7s}
 #post:not(.open) .mv{transform:translateY(calc(var(--lh)*-.5))}
 .open #flap{transform:rotateX(180deg)}.open #flapup img{transform:rotateX(180deg);visibility:visible;backface-visibility:visible}
-.open #seal{animation:none;transform:translateY(16%) rotate(14deg) scale(.96);opacity:0}.open #tap{opacity:0}.open #letter{transform:none}.open #env{pointer-events:none}
+.open #seal{animation:none;transform:translateY(16%) rotate(14deg) scale(.96);opacity:0}.open #letter{transform:none}.open #env{pointer-events:none}
+
+/* the page ends at the envelope until it has been opened */
+#silk.gate{overflow:clip}#silk.gate>section:not(#post){display:none}
+#ask{position:absolute;left:0;right:0;bottom:calc(var(--w)*.74 + var(--lh)*.5 + 12px);text-align:center;z-index:4;pointer-events:none;color:var(--candle);transition:opacity .5s;text-shadow:0 2px 3px rgba(20,2,4,.85),0 0 22px rgba(20,2,4,.95)}
+#ask b{display:block;font:400 clamp(42px,11.4vw,62px)/1.05 var(--script)}
+.open #ask{opacity:0}@media(min-aspect-ratio:1/1){#ask{bottom:calc(var(--w)*.74 + var(--lh)*.5 + 4px)}#ask b{font-size:40px}}
+#tip{position:fixed;z-index:7;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,16px);width:max-content;max-width:92vw;padding:11px 24px 12px;border-radius:999px;background:rgba(28,3,7,.9);border:1px solid rgba(230,194,122,.6);color:#fff3dc;font:600 20px/1.2 var(--serif);text-align:center;opacity:0;visibility:hidden;transition:opacity .5s,transform .5s,visibility .5s;pointer-events:none}
+#tip.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#tip svg{display:block;margin:5px auto 0;width:22px;animation:nod 1.9s ease-in-out infinite}#tip:not(.down) svg{display:none}
 
 /* calendar */
 #cal{margin-top:150px!important;text-align:center}
@@ -95,6 +104,13 @@ h2{font:400 clamp(58px,16vw,104px)/1 var(--script);color:var(--candle);text-alig
 #days svg{position:absolute;left:50%;top:50%;width:62px;height:58px;margin:-27px 0 0 -31px;overflow:visible}
 #heart{fill:none;stroke:#b9862f;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.9s ease .3s}
 .seen #heart{stroke-dashoffset:0}
+
+/* photographs of the two of them, printed and laid on the silk */
+.us{margin-top:150px!important}.us.first{margin-top:96px!important}
+.us .paper{width:min(80vw,430px);margin:0 auto;padding:16px 16px 18px;transform:rotate(-2deg);transition:transform 1.3s cubic-bezier(.2,.7,.2,1),opacity 1s;opacity:0}
+.us.r .paper{transform:rotate(2deg)}.us:not(.seen) .paper{transform:translateY(50px) rotate(0)}.us.seen .paper{opacity:1}
+.us .paper::after{inset:8px;outline:0}
+.us img{display:block;width:100%;height:auto}
 
 /* evening: four bends of the river */
 #eve{margin-top:170px!important}
@@ -118,6 +134,7 @@ h2{font:400 clamp(58px,16vw,104px)/1 var(--script);color:var(--candle);text-alig
 .venue h3{font:400 42px/1 var(--script);color:#7c1023}
 .venue .paper>div p{font-size:19px;line-height:1.22;margin-top:8px}
 .venue img{width:138px;height:138px;display:block;grid-row:span 1}
+.venue .ar{grid-column:1/-1;text-align:center;font:700 21px/1.5 "Amiri","Geeza Pro",serif;color:#5a0f1c;margin-top:4px}
 .go{position:relative;z-index:1;grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:10px;border-radius:999px;background:linear-gradient(#f1d594,#c8963f);color:#33070e;font:700 20px/1 var(--serif);text-decoration:none;box-shadow:0 1px 0 #fff4d4 inset,0 4px 8px rgba(58,12,20,.35)}
 .go:hover{background:linear-gradient(#f8e2ac,#d6a44c)}
 @media(min-width:860px){.two{grid-template-columns:1fr 1fr;gap:40px}}
@@ -133,22 +150,27 @@ h2{font:400 clamp(58px,16vw,104px)/1 var(--script);color:var(--candle);text-alig
   <canvas id="film" aria-hidden="true"></canvas>
   <p class="line" id="families">Together with their families</p>
   <h1 class="line" id="names"><span>Michael</span><i> &amp; </i><span>Madonna</span></h1>
-  <div class="line" id="details"><p>Invite you to celebrate their wedding.</p><p><time datetime="2027-02-25">2027 02 25</time></p><p>Church of the Angel Michael and the Virgin Mary</p></div>
+  <div class="line" id="details"><p>Invite you to celebrate their wedding.</p></div>
   <p id="hint">Scroll to walk in<svg viewBox="0 0 24 14" fill="none" stroke="#e6c27a" stroke-width="2" stroke-linecap="round"><path d="M2 2l10 10L22 2"/></svg></p>
   <div id="cover"><canvas id="glit"></canvas><button id="open" type="button"><b>An invitation is hiding under the glitter</b><span id="how">Brush it away with your finger</span></button><div id="load"><i></i></div></div>
 </div></div>
 
-<div id="silk">
+<div id="silk" class="gate">
   <div id="cloth"></div>
   <svg id="thread" aria-hidden="true"></svg>
   <section id="post">
     <div id="envback" class="mv"></div>
     <div id="flapup" class="mv"><img src="img/flap.webp" alt=""></div>
     <div id="slot" class="mv"><div id="letter" class="paper"><p>Dear family and friends,</p><p>We have waited for this evening for a long time and we would love to spend it with the people we hold closest. Please join us for a night of music, candlelight and dancing as we promise each other forever.</p></div></div>
-    <button id="env" class="mv" type="button" aria-label="Open the envelope"><img src="img/pocket.webp" alt=""><img id="flap" src="img/flap.webp" alt=""><img id="seal" src="img/seal.webp" alt=""><span id="tap">Tap the seal</span></button>
+    <div id="env" class="mv" aria-hidden="true"><img src="img/pocket.webp" alt=""><img id="flap" src="img/flap.webp" alt=""><img id="seal" src="img/seal.webp" alt=""></div>
+    <p id="ask"><b>A letter for you</b></p>
   </section>
 
+  <section class="us first"><figure class="paper"><img src="img/us-door.webp" width="900" height="1344" loading="lazy" decoding="async" alt="Michael and Madonna smiling at each other beside a golden wooden door"></figure></section>
+
   <section id="cal"><h2>Save the date</h2><div class="paper"><h3>February 2027</h3><div id="days"></div></div></section>
+
+  <section class="us r"><figure class="paper"><img src="img/us-bench.webp" width="900" height="1350" loading="lazy" decoding="async" alt="Michael and Madonna sitting together on a bench"></figure></section>
 
   <section id="eve"><h2>The Evening</h2><ol>
     <li><svg viewBox="0 0 64 64"><path d="M32 4v10M27.500 8.500h9M20 30c0-9 6-15 12-16 6 1 12 7 12 16M17 30h30v28H17zM26 58V46a6 6 0 0112 0v12M8 58h48M10 58V40h7M54 58V40h-7M32 34v4"/></svg><time>5:00 PM</time><p>Church</p></li>
@@ -157,16 +179,20 @@ h2{font:400 clamp(58px,16vw,104px)/1 var(--script);color:var(--candle);text-alig
     <li><svg viewBox="0 0 64 64"><path d="M14 14c0-4 8-7 18-7s18 3 18 7-8 7-18 7-18-3-18-7zM14 14c0 12 5 17 11 21v6c0 6-5 10-7 16h28c-2-6-7-10-7-16v-6c6-4 11-9 11-21M25 35c4 2 10 2 14 0M18 57c6 3 22 3 28 0M19 24l6-4M45 24l-6-4M25 29l7-8 7 8"/></svg><time>10:00 PM</time><p>Tabla show</p></li>
   </ol></section>
 
+  <section class="us "><figure class="paper"><img src="img/us-laugh.webp" width="900" height="1285" loading="lazy" decoding="async" alt="Michael and Madonna laughing together"></figure></section>
+
   <section id="where"><h2>Where</h2><div class="two">
     <article class="venue"><div class="win" style="background-image:url(img/church.webp)" data-map="https://maps.google.com/maps?cid=3057068010508580091&output=embed" data-name="Map of the church"><a href="https://maps.app.goo.gl/dt5eL4m1FT7cx7A1A?g_st=iw" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a></div>
       <div class="paper"><div><h3>The church</h3><p>Church of the Angel Michael and the Virgin Mary</p></div><img src="qr/church.svg" width="138" height="138" alt="QR code that opens the church in Google Maps"><a class="go" href="https://maps.app.goo.gl/dt5eL4m1FT7cx7A1A?g_st=iw" target="_blank" rel="noopener">Open in Google Maps</a></div></article>
-    <article class="venue"><div class="win" style="background-image:url(img/hall.webp)" data-map="https://maps.google.com/maps?cid=7177121533036383537&output=embed" data-name="Map of the wedding hall"><a href="https://maps.app.goo.gl/4D2RpUWfLszhayuD7?g_st=iw" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a></div>
-      <div class="paper"><div><h3>The wedding hall</h3></div><img src="qr/hall.svg" width="138" height="138" alt="QR code that opens the wedding hall in Google Maps"><a class="go" href="https://maps.app.goo.gl/4D2RpUWfLszhayuD7?g_st=iw" target="_blank" rel="noopener">Open in Google Maps</a></div></article>
+    <article class="venue"><div class="win" style="background-image:url(img/hall.webp)" data-map="https://maps.google.com/maps?cid=7177121533036383537&output=embed" data-name="Map of Kempinsk New Garden"><a href="https://maps.app.goo.gl/4D2RpUWfLszhayuD7?g_st=iw" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a></div>
+      <div class="paper"><div><h3>The wedding hall</h3><p>Kempinsk New Garden</p></div><img src="qr/hall.svg" width="138" height="138" alt="QR code that opens the wedding hall in Google Maps"><p class="ar" lang="ar" dir="rtl">قاعة كمبنسك نيو جاردن<br>أمام مصنع السماد</p><a class="go" href="https://maps.app.goo.gl/4D2RpUWfLszhayuD7?g_st=iw" target="_blank" rel="noopener">Open in Google Maps</a></div></article>
   </div></section>
-  <section id="end">Michael &amp; Madonna<small>2027 02 25</small></section>
+  <section class="us r"><figure class="paper"><img src="img/us-walk.webp" width="900" height="1350" loading="lazy" decoding="async" alt="Michael and Madonna walking hand in hand beside a pool"></figure></section>
+  <section id="end">Michael &amp; Madonna<small><time datetime="2027-02-25">25 / 2 / 2027</time></small></section>
 </div>
 </main>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div id="tip" role="status"><span></span><svg viewBox="0 0 24 14" fill="none" stroke="#e6c27a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10L22 2"/></svg></div>
 
 <script>
 {
@@ -185,7 +211,7 @@ history.scrollRestoration = 'manual'; scrollTo(0, 0);
 let fmt = '', frames = [], W = 0, H = 0, DPR = 1, S = 1, fw = 1, fh = 1, ready = 0;
 const PER = 4, M = Math.ceil(N/PER), src = (f, i) => `frames/${f}/s${String(i).padStart(2, '0')}.webp`;   // four frames to a sheet, 2 x 2
 function load(f) {
-  fmt = f; frames = Array(M); ready = 0; let done = 0; const mine = frames;
+  walk = null; fmt = f; frames = Array(M); ready = 0; let done = 0; const mine = frames;
   const order = [...new Set([0, 1, M-1, ...[4, 2, 1].flatMap(s => Array.from({length: Math.ceil(M/s)}, (_, i) => i*s))])];
   let k = 0; const next = () => { if (k >= order.length || mine !== frames) return; const i = order[k++], im = new Image();
     im.onload = im.onerror = e => { if (e.type === 'load') mine[i] = im; done++; if (mine === frames) { ready = done; $('load').firstChild.style.width = clamp(done/14)*100+'%'; if (done >= 14) $('load').style.opacity = 0; dirty = true; } next(); };
@@ -194,7 +220,59 @@ function load(f) {
 }
 const has = i => i >= 0 && i < N && frames[i/PER|0], near = i => { for (let d = 0; d < N; d++) { if (has(i-d)) return i-d; if (has(i+d)) return i+d; } return -1; };
 let dirty = true;
+
+/* the walk: 1193 real pictures (eight per original frame) packed as H.264 and decoded only around the scroll position; old phones get the sheets above */
+const Q = 8, LAST = (N-1)*Q, KEEP = 44, AHEAD = 18; let walk = null;
+const fallback = (w, why) => { if (w.dead) return; w.dead = true; console.info('walk: using picture sheets,', why); try { w.dec && w.dec.close(); } catch {} if (walk === w) load(w.f); };
+function start(f) {
+  if (walk) { walk.dead = true; try { walk.dec && walk.dec.close(); } catch {} }
+  if (!('VideoDecoder' in window) || calm) return load(f);
+  fmt = f; frames = []; ready = 0; const w = walk = {f, have: 0, off: [0], pics: new Map(), pool: [], sent: new Set(), pos: Infinity, dec: null, fails: 0, t: 0};
+  (async () => {
+    const res = await fetch(`walk/${f}2.bin`); if (!res.ok) throw Error(res.status);
+    const rd = res.body.getReader(); let buf = new Uint8Array(1<<20), n = 0, base = 0;
+    for (;;) {
+      const {done, value} = await rd.read(); if (w.dead) return rd.cancel(); if (done) break;
+      if (n+value.length > buf.length) { const b = new Uint8Array(Math.max(buf.length*2, n+value.length)); b.set(buf.subarray(0, n)); buf = b; } buf.set(value, n); n += value.length;
+      if (!base && n > 4) { const h = new DataView(buf.buffer).getUint32(0, true);
+        if (n >= 4+h) { w.head = JSON.parse(new TextDecoder().decode(buf.subarray(4, 4+h))); base = 4+h; for (const z of w.head.sizes) w.off.push(w.off.at(-1)+z);
+          const b = new Uint8Array(base+w.off.at(-1)); b.set(buf.subarray(0, n)); buf = b;
+          w.conf = {codec: w.head.codec, codedWidth: w.head.w, codedHeight: w.head.h, description: new Uint8Array(w.head.desc), optimizeForLatency: true};
+          if (!(await VideoDecoder.isConfigSupported(w.conf)).supported) throw Error('codec'); } }
+      if (base) { w.buf = buf; w.base = base; while (w.have < w.head.sizes.length && base+w.off[w.have+1] <= n) w.have++;
+        if (walk === w) { ready = clamp(w.have/220)*14; $('load').firstChild.style.width = ready/14*100+'%'; if (ready >= 14) $('load').style.opacity = 0; } }
+    }
+    if (!w.head || w.have < w.head.sizes.length) throw Error('incomplete');
+  })().catch(e => fallback(w, e));
+}
+function decoder(w) {
+  w.sent.clear(); w.pos = Infinity; w.t = performance.now();
+  const d = w.dec = new VideoDecoder({output: v => {
+    const k = Math.round(v.timestamp/1000); w.sent.delete(k); w.t = performance.now(); w.fails = 0;
+    if (w.dead || w.dec !== d || w.pics.has(k)) return v.close();
+    let c = w.pool.pop(); if (!c) { if (w.pics.size >= KEEP) { let far = -1, D = -1; for (const i of w.pics.keys()) { const g = (i-w.at)*dir, q = g < 0 ? -g*1.6 : g; if (q > D) { D = q; far = i; } } c = w.pics.get(far); w.pics.delete(far); } else { c = document.createElement('canvas'); c.width = w.head.w; c.height = w.head.h; c.g = c.getContext('2d', {alpha: false}); } }
+    c.g.drawImage(v, 0, 0, c.width, c.height); v.close(); c.k = k; w.pics.set(k, c); if (Math.abs(k-w.at) < 16) dirty = true;
+  }, error: e => { if (w.dec === d) { w.dec = null; if (++w.fails > 3) fallback(w, e); } }});
+  d.configure(w.conf);
+}
+function feed(w, at, dt) {   // keep the pictures around the scroll position decoded, ahead of the direction of travel
+  w.v = (w.v || 0)*.6+Math.abs(at-(w.at ?? at))/Math.max(dt, .004)/60*.4; w.at = at; if (!w.have || w.dead || !w.conf) return; if (!w.dec || w.dec.state === 'closed') try { decoder(w); } catch (e) { return fallback(w, e); }
+  const G = w.head.gop, now = performance.now(), quick = w.v > 3.2, step = quick ? G : 1, a = quick ? (dir > 0 ? Math.ceil(at/G) : Math.floor(at/G)-1)*G : Math.floor(at), ahead = quick ? 7 : AHEAD, most = quick ? 5 : 8;   // a fast flick only decodes the key pictures
+  if (!w.flushing) for (let q = 0; q < 12 && w.sent.size < most; q++) {
+    let m = -1; for (let i = 0; i <= ahead; i++) { const k = dir > 0 ? a+i*step : a+(quick ? 0 : 1)-i*step; if (k < 0 || k >= w.have) continue; if (!w.pics.has(k) && !w.sent.has(k)) { m = k; break; } }
+    if (m < 0) break; const key = m-m%G, k = w.pos <= m && w.pos > key ? w.pos : key, o = w.base+w.off[k];
+    w.sent.add(k); w.pos = k+1; if (w.sent.size === 1) w.t = now;
+    w.dec.decode(new EncodedVideoChunk({type: k%G ? 'delta' : 'key', timestamp: k*1000, data: w.buf.subarray(o, o+w.head.sizes[k])}));
+  }
+  if (w.sent.size && !w.flushing && now-w.t > 100) { w.flushing = true; const d = w.dec; d.flush().catch(() => {}).then(() => { w.flushing = false; if (w.dec === d) { w.sent.clear(); w.pos = Infinity; w.t = performance.now(); } }); }   // some decoders hold the last pictures back
+}
+function drawWalk(w, at) {
+  const a = Math.min(LAST, Math.floor(at)), t = at-a; let i = -1; for (let d = 0; d < 60 && i < 0; d++) i = w.pics.has(a-d*dir) ? a-d*dir : w.pics.has(a+d*dir) ? a+d*dir : -1; if (i < 0) return;
+  const put = c => fc.drawImage(c, (W-fw*S)/2*DPR, (H-fh*S)/2*DPR, fw*S*DPR, fh*S*DPR);
+  fc.globalAlpha = 1; put(w.pics.get(i)); if (i === a && t > .02 && w.pics.has(a+1)) { fc.globalAlpha = t; put(w.pics.get(a+1)); fc.globalAlpha = 1; }
+}
 function draw(f) {
+  if (walk) return drawWalk(walk, f*Q);
   const a = Math.floor(f), t = clamp((f-a-.3)/.4), i = near(a); if (i < 0) return;
   const put = n => fc.drawImage(frames[n/PER|0], n%PER%2*fw, (n%PER>>1)*fh, fw, fh, (W-fw*S)/2*DPR, (H-fh*S)/2*DPR, fw*S*DPR, fh*S*DPR);
   fc.globalAlpha = 1; put(i);
@@ -209,28 +287,29 @@ function layout() {
   W = stage.clientWidth; H = stage.clientHeight; DPR = Math.min(devicePixelRatio || 1, 2);
   const f = W/H < .9 ? 'p' : 'l'; [fw, fh] = f === 'p' ? [720, 1280] : [1280, 720]; S = Math.max(W/fw, H/fh);
   film.width = W*DPR; film.height = H*DPR; fx.width = W*Math.min(DPR, 1.5); fx.height = H*Math.min(DPR, 1.5);
-  if (f !== fmt) load(f);
+  if (f !== fmt) start(f);
   const c = $('cloth').style; c.backgroundImage = `url(img/silk-${f}.webp)`; c.backgroundSize = `${fw*S}px ${2*fh*S}px`; c.backgroundPosition = `${(W-fw*S)/2}px ${(H-fh*S)/2}px`;
   flightLen = $('flight').offsetHeight-H; $('silk').style.paddingTop = H+'px'; $('silk').style.marginTop = -H+'px'; silkTop = flightLen;
   $('post').style.setProperty('--lh', $('letter').offsetHeight+'px');
-  thread(); dirty = true;
+  fitGate(); thread(); dirty = true;
 }
 /* gold thread that winds like the river through everything on the silk */
 function thread() {
   const el = $('thread'), base = $('silk').getBoundingClientRect(), box = e => { const r = e.getBoundingClientRect(); return {x: r.left-base.left, y: r.top-base.top, w: r.width, h: r.height}; };
-  const w = base.width, cx = w/2, P = [], post = box($('post')), cal = box($('cal').querySelector('.paper')), ch = box($('cal').querySelector('h2')), eh = box($('eve').querySelector('h2')), wh = box($('where').querySelector('h2')), end = box($('end'));
+  const w = base.width, cx = w/2, P = [], post = box($('post')), cal = box($('cal').querySelector('.paper')), ch = box($('cal').querySelector('h2')), eh = box($('eve').querySelector('h2')), wh = box($('where').querySelector('h2')), end = box($('end')), short = silk.classList.contains('gate');
   const amp = Math.min(w*.44, 400);
-  P.push([cx+amp*.5, H*.1], [cx-amp*.85, H*.42], [cx, post.y+post.h*.72], [cx+amp*.95, post.y+post.h+46], [cx-amp*.9, ch.y+ch.h*.55], [cx-amp*.5, cal.y+cal.h*.3], [cx+amp*.4, cal.y+cal.h*.8], [cx+amp*.8, cal.y+cal.h+62], [cx-amp*.85, eh.y+eh.h*.1], [cx-amp*.75, eh.y+eh.h+6]);
+  P.push([cx+amp*.5, H*.1], [cx-amp*.97, post.y+post.h-$('env').offsetHeight-$('letter').offsetHeight*.5-24], [cx, post.y+post.h*.6], [cx+amp*.95, post.y+post.h+46], [cx-amp*.9, ch.y+ch.h*.55], [cx-amp*.5, cal.y+cal.h*.3], [cx+amp*.4, cal.y+cal.h*.8], [cx+amp*.8, cal.y+cal.h+62], [cx-amp*.85, eh.y+eh.h*.1], [cx-amp*.75, eh.y+eh.h+6]);
   document.querySelectorAll('#eve li').forEach((li, i) => { const b = box(li), s = i%2 ? -1 : 1; P.push([cx+s*Math.min(w*.22, 190), b.y+b.h*.5]); });
   P.push([cx+amp*.8, wh.y-26], [cx+amp*.8, wh.y+wh.h*.7]);
   document.querySelectorAll('.venue').forEach((v, i) => { const b = box(v); if (w < 860 || !i) P.push([cx+(i ? 1 : -1)*amp*(w < 860 ? .6 : .02), b.y+b.h*.5], [cx+(i ? -1 : 1)*amp*(w < 860 ? .9 : .05), b.y+b.h+34]); });
   P.push([cx-amp*.42, end.y-70], [cx, end.y-8]);
+  if (short) P.length = 3;
   let d = `M${P[0]}`; for (let i = 1; i < P.length; i++) { const [a, b] = P[i-1], [x, y] = P[i], m = (b+y)/2; d += `C${a} ${m} ${x} ${m} ${x} ${y}`; }
   el.setAttribute('viewBox', `0 0 ${w} ${base.height}`);
   el.innerHTML = `<defs><linearGradient id="gg" x2="0" y2="340" gradientUnits="userSpaceOnUse" spreadMethod="reflect"><stop stop-color="#8f5f22"/><stop offset=".3" stop-color="#f7dc9c"/><stop offset=".55" stop-color="#c38f3c"/><stop offset=".8" stop-color="#fff0c4"/><stop offset="1" stop-color="#a8752c"/></linearGradient></defs>
   <g fill="none" stroke-linecap="round"><path d="${d}" stroke="rgba(14,0,3,.5)" stroke-width="7" transform="translate(3 8)"/><path d="${d}" stroke="url(#gg)" stroke-width="4.500"/><path d="${d}" stroke="rgba(255,246,214,.75)" stroke-width="1" transform="translate(-.8 -.8)"/></g>`;
   path = [...el.querySelectorAll('path')]; const L = path[0].getTotalLength(); table = []; for (let i = 0; i <= 260; i++) table.push([path[0].getPointAtLength(L*i/260).y, L*i/260]);
-  path.forEach(p => p.style.strokeDasharray = calm ? '' : `${L} ${L}`); path.L = L;
+  path.forEach(p => p.style.strokeDasharray = calm ? '' : `${L} ${L}`); path.L = L; yarn = -1;
 }
 let yarn = 0;
 function drawThread(y) {
@@ -298,34 +377,45 @@ $('open').addEventListener('click', e => { if (e.detail === 0) open(); });   // 
 let wheel = 0; cover.addEventListener('wheel', e => { wheel += Math.abs(e.deltaY); if (wheel > 260) open(); }, {passive: true});
 for (const n of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(n, () => { if (auto && $('cover').classList.contains('done')) { auto = null; $('hint').classList.add('on'); } }, {passive: true});
 
+/* weak connection: ask again for any picture that did not arrive */
+document.querySelectorAll('img').forEach(i => { let n = 0; const u = i.getAttribute('src'), again = () => { if (n++ < 5) setTimeout(() => { i.src = u+'?'+n; }, 500*n); }; i.addEventListener('error', again); if (i.complete && !i.naturalWidth) again(); });
+
 /* ---------- envelope, calendar, maps */
-const post = $('post'), unseal = () => { post.classList.add('open'); $('env').tabIndex = -1; };
-$('env').addEventListener('click', unseal);
+const post = $('post'), silk = $('silk'), tip = $('tip'); let gated = true, freeY = 0, tipT = 0;
+const say = (text, down) => { tip.firstChild.textContent = text; tip.classList.toggle('down', !!down); tip.classList.add('on'); };
+const fitGate = () => { const c = (innerHeight-post.offsetHeight)/2; silk.style.paddingBottom = gated ? Math.max(0, c-Math.max(0, 10-$('ask').offsetTop-c))+'px' : ''; };   // the scroll stops with the envelope in the middle of the screen
+const unseal = () => { if (post.classList.contains('open')) return; post.classList.add('open'); clearTimeout(tipT); tip.classList.remove('on');
+  setTimeout(() => { gated = false; silk.classList.remove('gate'); fitGate(); freeY = scrollY; say('Scroll down to continue', true); }, calm ? 50 : 2700); };   // the rest of the page appears once the letter is out
+let look = 0;
 const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); } }), {threshold: .6}); seen.observe($('cal').querySelector('.paper'));
+const prints = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); prints.unobserve(e.target); } }), {threshold: .15}); document.querySelectorAll('.us').forEach(e => prints.observe(e));
 let blocked = false; document.addEventListener('securitypolicyviolation', e => { if (/frame|child/.test(e.effectiveDirective || e.violatedDirective)) { blocked = true; document.querySelectorAll('.win .map').forEach(f => f.remove()); } });
 const maps = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; maps.unobserve(e.target); if (blocked) return; const f = document.createElement('iframe'); f.title = e.target.dataset.name; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade'; f.onload = () => setTimeout(() => { if (!blocked) f.parentNode.classList.add('ok'); }, 400); f.src = e.target.dataset.map; const m = document.createElement('div'); m.className = 'map'; m.append(f); m.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 40 52"><path d="M20 50C12 37 3 29 3 19a17 17 0 0134 0c0 10-9 18-17 31z" fill="#8e1226" stroke="#f1d594" stroke-width="2.500"/><path d="M20 27c-6-4-8-7-8-10a4 4 0 018-1.500 4 4 0 018 1.500c0 3-2 6-8 10z" fill="#f1d594"/></svg>'); e.target.prepend(m); }), {rootMargin: '300px'});
 if (!/claude/.test(location.hostname)) document.querySelectorAll('.win').forEach(w => maps.observe(w));
 
 /* ---------- loop */
-let cur = 0, then = performance.now(), lastY = 0;
+let cur = 0, still = 0, then = performance.now(), lastY = 0;
 function tick(now) {
   requestAnimationFrame(tick); if (document.hidden) return; const real = (now-then)/1000, dt = Math.min(.05, real); then = now;
   if (auto && ready < 14) auto.t = Math.max(auto.t, now+100);   // slow connection: wait for the pictures
+  if (auto && walk && walk.have < LAST+1 && walk.have < cur*Q+48) auto.t += real*1000;   // never walk past what has arrived
   if (auto && now > auto.t) { const t = clamp((now-auto.t)/auto.d); scrollTo(0, auto.from+(auto.to-auto.from)*(t < .5 ? 2*t*t : 1-((-2*t+2)**2)/2)); if (t > .56) $('cover').classList.add('done');   // until the curtain has parted, extra strokes cannot stop it
     if (t === 1) { auto = null; $('hint').classList.add('on'); } }
-  const y = scrollY, tgt = Math.round(clamp(y/flightLen)*(N-1)), was = cur; cur = calm || Math.abs(tgt-cur) < .02 ? tgt : cur+(tgt-cur)*(1-Math.exp(-dt*9)); if (y >= flightLen) cur = N-1;
+  const y = scrollY; if (y !== lastY) still = now; const q = walk ? Q : 1, raw = clamp(y/flightLen)*(N-1), tgt = walk && now-still < 140 ? raw : Math.round(raw*q)/q, was = cur; cur = calm || Math.abs(tgt-cur) < .02/q ? tgt : cur+(tgt-cur)*(1-Math.exp(-dt*9)); if (y >= flightLen) cur = N-1;
   if (cur !== was) dir = cur > was ? 1 : -1;
+  if (walk && y < flightLen+H) feed(walk, cur*Q, dt);
   if (cur !== was || dirty) { if (y < flightLen+H) draw(cur); words(cur); dirty = false; }
   $('cloth').style.transform = y < flightLen ? `translateY(${y-flightLen}px)` : '';   // hold the silk still until the camera has landed
   if (y > flightLen*.43) $('hint').classList.remove('on');
-  if (y > flightLen-H) { drawThread(y-silkTop+H*.72); if (!post.classList.contains('open')) { const r = $('env').getBoundingClientRect(); if (r.top+r.height*.5 < H*.3) unseal(); } }
+  if (y > flightLen-H) { drawThread(y-silkTop+H*.72); if (gated && !post.classList.contains('open')) { if ($('env').getBoundingClientRect().bottom < innerHeight-24) { look += dt; if (look > .7) unseal(); } else look = 0; }   // the letter comes out by itself once the whole envelope is in view
+    if (!gated && Math.abs(y-freeY) > 60) tip.classList.remove('on'); }
   if (!calm) particles(now, dt, cur, y-lastY, real); lastY = y;
 }
 let lw = innerWidth, lh = innerHeight;
 addEventListener('resize', () => { if (innerWidth === lw && Math.abs(innerHeight-lh) < 140) return; lw = innerWidth; lh = innerHeight; const p = scrollY/flightLen; layout(); if (p < 1) scrollTo(0, p*flightLen); if (!opened) glitter(); });
 layout(); if (!calm) root.classList.add('locked'); else { $('open').querySelector('span').textContent = 'Press to open'; $('open').addEventListener('click', open); }
 glitter(); requestAnimationFrame(tick);
-(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { $('post').style.setProperty('--lh', $('letter').offsetHeight+'px'); thread(); }); addEventListener('load', thread);
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { $('post').style.setProperty('--lh', $('letter').offsetHeight+'px'); fitGate(); thread(); }); addEventListener('load', () => { fitGate(); thread(); });
 new ResizeObserver(() => thread()).observe($('silk'));
 }
 </script>
